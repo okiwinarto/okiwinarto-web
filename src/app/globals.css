@@ -122,6 +122,16 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+}
+
 /* Architectural 48px drafting sheet grid */
 .bg-blueprint-grid,
 .bg-editorial-grid {

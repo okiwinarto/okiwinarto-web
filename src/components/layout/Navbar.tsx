@@ -45,7 +45,7 @@ export function Navbar() {
               okiwinarto<span className="text-cobalt">.com</span>
             </span>
             <span className="font-mono text-[10px] tracking-wide text-muted">
-              SYSTEM ANALYST · ID
+              SYSTEM ANALYST · WIB
             </span>
           </div>
         </Link>
@@ -75,12 +75,12 @@ export function Navbar() {
           <button
             type="button"
             onClick={openCommandTerminal}
-            className="hidden items-center gap-1.5 rounded-md border border-hairline bg-surface px-2.5 py-1.5 font-mono text-xs text-muted transition hover:border-cobalt/50 hover:text-ink sm:inline-flex"
+            className="hidden min-h-[36px] items-center gap-1.5 rounded-md border border-hairline bg-surface px-2.5 py-1.5 font-mono text-xs text-ink/90 transition hover:border-cobalt/50 hover:text-ink sm:inline-flex"
             title="Open Command Palette & CLI (Ctrl+K)"
           >
             <Command className="h-3.5 w-3.5 text-cobalt" />
             <span>{t(UI_COPY.nav.terminalBtn)}</span>
-            <kbd className="rounded border border-hairline bg-elevated px-1 py-0.5 text-[10px] text-muted">
+            <kbd className="rounded border border-hairline bg-elevated px-1.5 py-0.5 text-[10px] font-semibold text-ink/85">
               ⌘K
             </kbd>
           </button>
@@ -94,7 +94,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang("id")}
-              className={`rounded px-2 py-1 font-semibold transition ${
+              className={`min-h-[34px] rounded px-2.5 py-1 font-semibold transition ${
                 lang === "id"
                   ? "bg-ink text-paper"
                   : "text-muted hover:text-ink"
@@ -105,7 +105,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`rounded px-2 py-1 font-semibold transition ${
+              className={`min-h-[34px] rounded px-2.5 py-1 font-semibold transition ${
                 lang === "en"
                   ? "bg-ink text-paper"
                   : "text-muted hover:text-ink"
@@ -119,14 +119,14 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-surface text-ink transition hover:border-cobalt/50 hover:text-cobalt"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-surface text-ink transition hover:border-cobalt/50 hover:text-cobalt"
             aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             title={theme === "dark" ? "Light Mode" : "Dark Mode"}
           >
             {mounted && theme === "dark" ? (
-              <Sun className="h-4 w-4" />
+              <Sun className="h-4 w-4 text-signal" />
             ) : (
-              <Moon className="h-4 w-4" />
+              <Moon className="h-4 w-4 text-ink" />
             )}
           </button>
 
@@ -134,7 +134,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-surface text-ink md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-surface text-ink md:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

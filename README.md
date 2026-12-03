@@ -1,4 +1,4 @@
-# okiwinarto.com (`v2.0.0`)
+# okiwinarto.com (`v2.0.1`)
 
 Website pribadi, etalase arsitektur sistem, laboratorium 5 micro-tools, dan devlog untuk **Oki Winarto** (*System Analyst & AI-Native App Builder* · Cirebon, Jawa Barat).
 

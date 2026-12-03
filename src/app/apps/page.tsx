@@ -47,7 +47,7 @@ export default function AppsPage() {
                 key={f.key}
                 type="button"
                 onClick={() => setFilter(f.key)}
-                className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition ${
+                className={`min-h-[40px] rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition ${
                   active
                     ? "border-cobalt bg-cobalt text-white"
                     : "border-hairline bg-surface text-muted hover:border-cobalt/50 hover:text-ink"
@@ -68,21 +68,22 @@ export default function AppsPage() {
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold tracking-wider text-muted tabular-nums">
-                    {app.shortCode} · {app.version}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] font-semibold tracking-wider text-muted tabular-nums">
+                    <span>{app.shortCode}</span>
+                    <span>{app.version}</span>
+                  </div>
                   {app.accessType === "case-study-sandbox" ? (
-                    <span className="inline-flex items-center gap-1 rounded border border-teal/30 bg-teal-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-teal/30 bg-teal-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal">
                       <ShieldCheck className="h-3 w-3" />
                       Case Study
                     </span>
                   ) : app.accessType === "live-demo" ? (
-                    <span className="inline-flex items-center gap-1 rounded border border-teal/30 bg-teal-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-teal/30 bg-teal-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal">
                       <Boxes className="h-3 w-3" />
                       {app.status}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded border border-hairline bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-hairline bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                       <Layers className="h-3 w-3 text-cobalt" />
                       {app.status}
                     </span>
@@ -117,7 +118,7 @@ export default function AppsPage() {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href={`/apps/${app.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 font-mono text-xs font-semibold text-paper transition hover:bg-cobalt"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-ink px-4 py-2 font-mono text-xs font-semibold text-paper transition hover:bg-cobalt"
                   >
                     <span>{lang === "id" ? "Buka Detail & Arsitektur" : "Open Case Study"}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -128,7 +129,7 @@ export default function AppsPage() {
                       href={app.subdomainUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-paper px-3.5 py-2 font-mono text-xs font-medium text-ink transition hover:border-cobalt/60 hover:text-cobalt"
+                      className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-hairline bg-paper px-3.5 py-2 font-mono text-xs font-medium text-ink transition hover:border-cobalt/60 hover:text-cobalt"
                     >
                       <span>{lang === "id" ? "Buka Live" : "Open Live"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

@@ -197,6 +197,7 @@ function ContactFormInner({
                 id="website"
                 name="website"
                 type="text"
+                aria-hidden="true"
                 tabIndex={-1}
                 autoComplete="off"
                 value={website}
@@ -206,10 +207,11 @@ function ContactFormInner({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="font-mono text-xs font-semibold text-ink">
+                <label htmlFor="contact-name" className="font-mono text-xs font-semibold text-ink">
                   {lang === "id" ? "Nama Anda" : "Your Name"}
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   minLength={2}
@@ -222,10 +224,11 @@ function ContactFormInner({
               </div>
 
               <div>
-                <label className="font-mono text-xs font-semibold text-ink">
+                <label htmlFor="contact-email" className="font-mono text-xs font-semibold text-ink">
                   Email
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   maxLength={120}
@@ -238,10 +241,11 @@ function ContactFormInner({
             </div>
 
             <div>
-              <label className="font-mono text-xs font-semibold text-ink">
+              <label htmlFor="contact-topic" className="font-mono text-xs font-semibold text-ink">
                 {lang === "id" ? "Topik / Kebutuhan" : "Topic / Inquiry"}
               </label>
               <input
+                id="contact-topic"
                 type="text"
                 required
                 minLength={2}
@@ -253,10 +257,11 @@ function ContactFormInner({
             </div>
 
             <div>
-              <label className="font-mono text-xs font-semibold text-ink">
+              <label htmlFor="contact-message" className="font-mono text-xs font-semibold text-ink">
                 {lang === "id" ? "Detail Pesan / Konteks Sistem" : "Message / System Context"}
               </label>
               <textarea
+                id="contact-message"
                 rows={6}
                 required
                 minLength={10}
@@ -300,7 +305,7 @@ function ContactFormInner({
             <button
               type="submit"
               disabled={submitting || (Boolean(TURNSTILE_SITE_KEY) && !turnstileToken)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cobalt px-5 py-3 font-display text-sm font-bold text-white transition hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-cobalt px-5 py-3 font-display text-sm font-bold text-white transition hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               <span>
@@ -340,7 +345,7 @@ function ContactFormInner({
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-hairline bg-elevated px-3.5 py-2 font-mono text-xs font-semibold text-ink hover:border-cobalt/50"
+                className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-hairline bg-elevated px-3.5 py-2 font-mono text-xs font-semibold text-ink hover:border-cobalt/50"
               >
                 {copiedEmail ? (
                   <Check className="h-3.5 w-3.5 text-teal" />
@@ -373,7 +378,7 @@ function ContactFormInner({
                 href={waShortcutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-teal/40 bg-teal-soft px-4 py-2.5 font-mono text-xs font-bold text-teal transition hover:bg-teal hover:text-white"
+                className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-teal/40 bg-teal-soft px-4 py-2.5 font-mono text-xs font-bold text-teal transition hover:bg-teal hover:text-white"
               >
                 <span>{lang === "id" ? "Buka WhatsApp" : "Open WhatsApp"}</span>
                 <ExternalLink className="h-3.5 w-3.5" />

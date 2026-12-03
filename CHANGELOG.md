@@ -2,6 +2,17 @@
 
 Semua perubahan penting pada proyek **okiwinarto.com** dicatat di sini mengikuti standar [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] — 2026-12-03
+
+### Fixed
+- **Overflow Mobile & Desktop pada ERD Builder (`/lab?tool=erd-builder`):** Menambahkan `min-w-0` pada kolom grid utama [src/components/lab/SystemSpecErdBuilder.tsx](src/components/lab/SystemSpecErdBuilder.tsx), menumpuk kontrol relasi pada layar kecil (`grid-cols-1 sm:grid-cols-[minmax(0,1fr)_84px_minmax(0,1fr)]`), dan membatasi scroll horizontal secara terisolasi pada kanvas SVG & panel kode agar layar `375px` bebas geser samping.
+- **Aksesibilitas Formulir & Kontrol Interaktif:** Menghubungkan seluruh `<label htmlFor>` dengan `id` pada formulir [src/app/contact/page.tsx](src/app/contact/page.tsx), menambahkan `aria-hidden="true"` langsung pada input honeypot, serta menambahkan `aria-label` dan `aria-pressed` (`PK`/`FK`) pada seluruh kontrol editor ERD Builder.
+- **Kontras Dark Mode & Ukuran Tap Target Mobile:** Meningkatkan kontras tombol `Command ⌘K` dan ikon matahari (`text-signal`) di [src/components/layout/Navbar.tsx](src/components/layout/Navbar.tsx), memperbesar tombol header/aksi menjadi `>= 36–40px`, mengubah grid tahapan `SystemFlowBlueprint` menjadi `2×2` di mobile (`grid-cols-2 sm:grid-cols-4`), mencegah badge `Case Study` terlipat dua baris, serta merapikan pemisah `shortCode` & `version` di [src/app/apps/page.tsx](src/app/apps/page.tsx).
+- **Detail Lokalisasi `EN`:** Memperbarui subjudul brand menjadi `SYSTEM ANALYST · WIB` dan melokalkan kota serta kredensial hero di [src/components/home/HomeClient.tsx](src/components/home/HomeClient.tsx) saat bahasa `EN` dipilih.
+
+### Changed
+- Menambahkan aturan `@media (prefers-reduced-motion: reduce)` yang tetap menjaga transisi fokus di [src/app/globals.css](src/app/globals.css).
+
 ## [2.0.0] — 2026-12-03
 
 ### Added

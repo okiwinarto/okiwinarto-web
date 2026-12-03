@@ -93,7 +93,7 @@ export function SystemFlowBlueprint() {
 
       {/* Interactive SVG Topology Connector */}
       <div className="border-b border-hairline bg-paper/70 px-4 py-4">
-        <div className="relative grid grid-cols-4 gap-2">
+        <div className="relative grid grid-cols-2 gap-2 sm:grid-cols-4">
           {/* Background horizontal connector rail on desktop */}
           <svg
             aria-hidden="true"

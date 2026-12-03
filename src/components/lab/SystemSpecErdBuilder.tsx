@@ -467,7 +467,6 @@ export function SystemSpecErdBuilder() {
 
   const activeOutput = exportTab === "mermaid" ? mermaidCode : exportTab === "sql" ? sqlCode : srsMarkdown;
 
-  // Deterministic SVG node positions (2 columns grid)
   const svgLayout = useMemo(() => {
     const cardW = 220;
     const headerH = 30;
@@ -485,7 +484,6 @@ export function SystemSpecErdBuilder() {
       return { ent, col, row, x, y: 0, width: cardW, height };
     });
 
-    // Compute per-row Y offsets cleanly
     const rowHeights: number[] = [];
     for (const n of nodes) {
       rowHeights[n.row] = Math.max(rowHeights[n.row] || 0, n.height);
@@ -549,7 +547,7 @@ export function SystemSpecErdBuilder() {
   return (
     <div className="space-y-6">
       {/* Preset Bar & Project Title */}
-      <div className="rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
+      <div className="min-w-0 rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
@@ -560,7 +558,7 @@ export function SystemSpecErdBuilder() {
                 key={p.id}
                 type="button"
                 onClick={() => loadPreset(p)}
-                className={`rounded-md border px-3 py-1.5 font-mono text-xs transition ${
+                className={`min-h-[36px] rounded-md border px-3 py-1.5 font-mono text-xs transition ${
                   presetId === p.id
                     ? "border-cobalt bg-cobalt-soft font-semibold text-cobalt"
                     : "border-hairline bg-paper text-muted hover:border-cobalt/50 hover:text-ink"
@@ -574,7 +572,7 @@ export function SystemSpecErdBuilder() {
           <button
             type="button"
             onClick={() => loadPreset(PRESETS[0])}
-            className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-paper px-3 py-1.5 font-mono text-xs text-muted hover:text-ink"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-hairline bg-paper px-3 py-1.5 font-mono text-xs text-muted hover:text-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
@@ -582,14 +580,15 @@ export function SystemSpecErdBuilder() {
         </div>
 
         <div className="mt-4">
-          <label className="font-mono text-xs font-semibold text-ink">
+          <label htmlFor="erd-project-title" className="font-mono text-xs font-semibold text-ink">
             {lang === "id" ? "Nama Sistem / Blueprint" : "System / Blueprint Name"}
           </label>
           <input
+            id="erd-project-title"
             type="text"
             value={projectTitle}
             onChange={(e) => setProjectTitle(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-hairline bg-paper px-3.5 py-2 font-display text-sm font-semibold text-ink focus:border-cobalt focus:outline-none"
+            className="mt-1.5 min-h-[38px] w-full min-w-0 rounded-lg border border-hairline bg-paper px-3.5 py-2 font-display text-sm font-semibold text-ink focus:border-cobalt focus:outline-none"
           />
         </div>
       </div>
@@ -597,10 +596,10 @@ export function SystemSpecErdBuilder() {
       {/* Main Builder Split */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Entity & Relation Editor */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Entity List & Add */}
-          <div className="rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
+            <div className="flex items-center justify-between gap-2">
               <h2 className="inline-flex items-center gap-2 font-display text-sm font-bold text-ink">
                 <Database className="h-4 w-4 text-cobalt" />
                 <span>{lang === "id" ? "Daftar Tabel (Entities)" : "Tables (Entities)"}</span>
@@ -618,7 +617,7 @@ export function SystemSpecErdBuilder() {
                     key={ent.id}
                     type="button"
                     onClick={() => setActiveEntityId(ent.id)}
-                    className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition ${
+                    className={`min-h-[36px] rounded-md border px-3 py-1.5 font-mono text-xs transition ${
                       active
                         ? "border-cobalt bg-cobalt text-white font-semibold"
                         : "border-hairline bg-paper text-ink hover:border-cobalt/50"
@@ -630,18 +629,19 @@ export function SystemSpecErdBuilder() {
               })}
             </div>
 
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 value={newTableName}
                 onChange={(e) => setNewTableName(e.target.value)}
+                aria-label={lang === "id" ? "Nama tabel baru" : "New table name"}
                 placeholder={lang === "id" ? "nama_tabel_baru..." : "new_table_name..."}
-                className="flex-1 rounded-md border border-hairline bg-paper px-3 py-1.5 font-mono text-xs text-ink focus:border-cobalt focus:outline-none"
+                className="min-h-[36px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-paper px-3 py-1.5 font-mono text-xs text-ink focus:border-cobalt focus:outline-none"
               />
               <button
                 type="button"
                 onClick={addEntity}
-                className="inline-flex items-center gap-1 rounded-md border border-cobalt/40 bg-cobalt-soft px-3 py-1.5 font-mono text-xs font-semibold text-cobalt hover:bg-cobalt hover:text-white"
+                className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1 rounded-md border border-cobalt/40 bg-cobalt-soft px-3 py-1.5 font-mono text-xs font-semibold text-cobalt hover:bg-cobalt hover:text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{lang === "id" ? "Tabel" : "Table"}</span>
@@ -651,20 +651,20 @@ export function SystemSpecErdBuilder() {
 
           {/* Active Entity Column Editor */}
           {activeEntity && (
-            <div className="rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
-              <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <input
                   type="text"
                   value={activeEntity.name}
                   onChange={(e) => renameEntity(activeEntity.id, e.target.value)}
-                  aria-label="Entity name"
-                  className="w-48 rounded border border-hairline bg-paper px-2.5 py-1 font-mono text-xs font-bold text-ink focus:border-cobalt focus:outline-none"
+                  aria-label={lang === "id" ? "Nama entitas aktif" : "Active entity name"}
+                  className="min-h-[36px] min-w-0 flex-1 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs font-bold text-ink focus:border-cobalt focus:outline-none"
                 />
-                <div className="flex items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => addColumn(activeEntity.id)}
-                    className="inline-flex items-center gap-1 rounded border border-hairline bg-elevated px-2.5 py-1 font-mono text-[11px] font-semibold text-ink hover:border-cobalt"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded border border-hairline bg-elevated px-2.5 py-1.5 font-mono text-[11px] font-semibold text-ink hover:border-cobalt"
                   >
                     <Plus className="h-3 w-3 text-cobalt" />
                     <span>{lang === "id" ? "Kolom" : "Column"}</span>
@@ -673,7 +673,8 @@ export function SystemSpecErdBuilder() {
                     <button
                       type="button"
                       onClick={() => removeEntity(activeEntity.id)}
-                      className="rounded border border-hairline bg-paper p-1.5 text-muted hover:text-signal"
+                      aria-label={lang === "id" ? `Hapus tabel ${activeEntity.name}` : `Delete table ${activeEntity.name}`}
+                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-hairline bg-paper text-muted hover:text-signal"
                       title={lang === "id" ? "Hapus tabel" : "Delete table"}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -682,63 +683,89 @@ export function SystemSpecErdBuilder() {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-2">
-                {activeEntity.columns.map((col) => (
+              <div className="mt-4 space-y-2.5">
+                {activeEntity.columns.map((col, colIdx) => (
                   <div
                     key={col.id}
-                    className="flex flex-wrap items-center gap-1.5 rounded-lg border border-hairline bg-paper p-2"
+                    className="grid grid-cols-1 gap-2 rounded-lg border border-hairline bg-paper p-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
                   >
                     <input
                       type="text"
                       value={col.name}
                       onChange={(e) => updateColumn(activeEntity.id, col.id, { name: e.target.value })}
-                      className="min-w-0 flex-1 rounded border border-hairline bg-surface px-2 py-1 font-mono text-xs text-ink focus:border-cobalt focus:outline-none"
-                    />
-                    <select
-                      value={col.type}
-                      onChange={(e) =>
-                        updateColumn(activeEntity.id, col.id, { type: e.target.value as SqlType })
+                      aria-label={
+                        lang === "id"
+                          ? `Nama kolom ${colIdx + 1} pada ${activeEntity.name}`
+                          : `Column ${colIdx + 1} name in ${activeEntity.name}`
                       }
-                      className="rounded border border-hairline bg-surface px-1.5 py-1 font-mono text-[11px] text-ink focus:border-cobalt focus:outline-none"
-                    >
-                      {SQL_TYPES.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => updateColumn(activeEntity.id, col.id, { isPk: !col.isPk })}
-                      className={`rounded border px-1.5 py-1 font-mono text-[10px] font-bold ${
-                        col.isPk
-                          ? "border-signal bg-signal-soft text-signal"
-                          : "border-hairline bg-surface text-muted"
-                      }`}
-                    >
-                      PK
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateColumn(activeEntity.id, col.id, { isFk: !col.isFk })}
-                      className={`rounded border px-1.5 py-1 font-mono text-[10px] font-bold ${
-                        col.isFk
-                          ? "border-cobalt bg-cobalt-soft text-cobalt"
-                          : "border-hairline bg-surface text-muted"
-                      }`}
-                    >
-                      FK
-                    </button>
-                    {activeEntity.columns.length > 1 && (
+                      className="min-h-[36px] w-full min-w-0 rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-ink focus:border-cobalt focus:outline-none"
+                    />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <select
+                        value={col.type}
+                        onChange={(e) =>
+                          updateColumn(activeEntity.id, col.id, { type: e.target.value as SqlType })
+                        }
+                        aria-label={
+                          lang === "id"
+                            ? `Tipe SQL untuk kolom ${col.name}`
+                            : `SQL type for column ${col.name}`
+                        }
+                        className="min-h-[36px] min-w-0 flex-1 rounded border border-hairline bg-surface px-2 py-1 font-mono text-[11px] text-ink focus:border-cobalt focus:outline-none sm:flex-none"
+                      >
+                        {SQL_TYPES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
                       <button
                         type="button"
-                        onClick={() => removeColumn(activeEntity.id, col.id)}
-                        className="p-1 text-muted hover:text-signal"
-                        aria-label="Delete column"
+                        aria-pressed={col.isPk}
+                        aria-label={
+                          lang === "id"
+                            ? `Tandai ${col.name} sebagai Primary Key`
+                            : `Toggle Primary Key for ${col.name}`
+                        }
+                        onClick={() => updateColumn(activeEntity.id, col.id, { isPk: !col.isPk })}
+                        className={`min-h-[36px] min-w-[36px] rounded border px-2 py-1 font-mono text-[11px] font-bold ${
+                          col.isPk
+                            ? "border-signal bg-signal-soft text-signal"
+                            : "border-hairline bg-surface text-muted"
+                        }`}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        PK
                       </button>
-                    )}
+                      <button
+                        type="button"
+                        aria-pressed={col.isFk}
+                        aria-label={
+                          lang === "id"
+                            ? `Tandai ${col.name} sebagai Foreign Key`
+                            : `Toggle Foreign Key for ${col.name}`
+                        }
+                        onClick={() => updateColumn(activeEntity.id, col.id, { isFk: !col.isFk })}
+                        className={`min-h-[36px] min-w-[36px] rounded border px-2 py-1 font-mono text-[11px] font-bold ${
+                          col.isFk
+                            ? "border-cobalt bg-cobalt-soft text-cobalt"
+                            : "border-hairline bg-surface text-muted"
+                        }`}
+                      >
+                        FK
+                      </button>
+                      {activeEntity.columns.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => removeColumn(activeEntity.id, col.id)}
+                          aria-label={
+                            lang === "id" ? `Hapus kolom ${col.name}` : `Delete column ${col.name}`
+                          }
+                          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-hairline bg-surface text-muted hover:text-signal"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -746,17 +773,18 @@ export function SystemSpecErdBuilder() {
           )}
 
           {/* Relation Editor */}
-          <div className="rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
+          <div className="min-w-0 rounded-xl border border-hairline bg-surface p-5 shadow-editorial">
             <h2 className="inline-flex items-center gap-2 font-display text-sm font-bold text-ink">
               <GitBranch className="h-4 w-4 text-teal" />
               <span>{lang === "id" ? "Relasi Antar Tabel" : "Table Relations"}</span>
             </h2>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_84px_minmax(0,1fr)]">
               <select
                 value={relFrom}
                 onChange={(e) => setRelFrom(e.target.value)}
-                className="rounded border border-hairline bg-paper px-2 py-1.5 font-mono text-xs text-ink"
+                aria-label={lang === "id" ? "Tabel asal relasi" : "Source relation table"}
+                className="min-h-[36px] w-full min-w-0 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs text-ink"
               >
                 {entities.map((e) => (
                   <option key={e.id} value={e.id}>
@@ -767,7 +795,8 @@ export function SystemSpecErdBuilder() {
               <select
                 value={relCard}
                 onChange={(e) => setRelCard(e.target.value as Cardinality)}
-                className="rounded border border-hairline bg-paper px-2 py-1.5 font-mono text-xs text-ink"
+                aria-label={lang === "id" ? "Kardinalitas relasi" : "Relation cardinality"}
+                className="min-h-[36px] w-full min-w-0 rounded border border-hairline bg-paper px-2 py-1.5 font-mono text-xs text-ink"
               >
                 <option value="1:N">1:N</option>
                 <option value="1:1">1:1</option>
@@ -776,7 +805,8 @@ export function SystemSpecErdBuilder() {
               <select
                 value={relTo}
                 onChange={(e) => setRelTo(e.target.value)}
-                className="rounded border border-hairline bg-paper px-2 py-1.5 font-mono text-xs text-ink"
+                aria-label={lang === "id" ? "Tabel tujuan relasi" : "Target relation table"}
+                className="min-h-[36px] w-full min-w-0 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs text-ink"
               >
                 {entities.map((e) => (
                   <option key={e.id} value={e.id}>
@@ -786,18 +816,19 @@ export function SystemSpecErdBuilder() {
               </select>
             </div>
 
-            <div className="mt-2 flex gap-2">
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 value={relLabel}
                 onChange={(e) => setRelLabel(e.target.value)}
+                aria-label={lang === "id" ? "Label kata kerja relasi" : "Relation verb label"}
                 placeholder="verb (owns, places...)"
-                className="flex-1 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs text-ink"
+                className="min-h-[36px] w-full min-w-0 flex-1 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs text-ink"
               />
               <button
                 type="button"
                 onClick={addRelation}
-                className="inline-flex items-center gap-1 rounded border border-teal/40 bg-teal-soft px-3 py-1.5 font-mono text-xs font-semibold text-teal hover:bg-teal hover:text-white"
+                className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1 rounded border border-teal/40 bg-teal-soft px-3 py-1.5 font-mono text-xs font-semibold text-teal hover:bg-teal hover:text-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{lang === "id" ? "Relasi" : "Link"}</span>
@@ -813,9 +844,9 @@ export function SystemSpecErdBuilder() {
                   return (
                     <li
                       key={r.id}
-                      className="flex items-center justify-between rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-[11px] text-ink"
+                      className="flex items-center justify-between gap-2 rounded border border-hairline bg-paper px-2.5 py-1.5 font-mono text-[11px] text-ink"
                     >
-                      <span>
+                      <span className="min-w-0 truncate">
                         {sanitizeIdent(f.name, "a")}{" "}
                         <span className="font-bold text-cobalt">{r.cardinality}</span>{" "}
                         {sanitizeIdent(tEnt.name, "b")} ({r.label})
@@ -823,8 +854,12 @@ export function SystemSpecErdBuilder() {
                       <button
                         type="button"
                         onClick={() => removeRelation(r.id)}
-                        className="text-muted hover:text-signal"
-                        aria-label="Remove relation"
+                        className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded text-muted hover:text-signal"
+                        aria-label={
+                          lang === "id"
+                            ? `Hapus relasi ${f.name} ke ${tEnt.name}`
+                            : `Remove relation ${f.name} to ${tEnt.name}`
+                        }
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -837,17 +872,17 @@ export function SystemSpecErdBuilder() {
         </div>
 
         {/* Right: Live Blueprint SVG + Generated Artifacts */}
-        <div className="space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
           {/* Interactive Blueprint SVG Canvas */}
-          <div className="overflow-hidden rounded-xl border border-hairline bg-blueprint text-white shadow-blueprint">
-            <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5 font-mono text-[11px]">
-              <span className="font-semibold text-[#93C5FD]">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-blueprint text-white shadow-blueprint">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-4 py-2.5 font-mono text-[11px]">
+              <span className="font-semibold text-[#93C5FD] tabular-nums">
                 BLUEPRINT CANVAS · {entities.length} ENTITIES · {relations.length} RELATIONS
               </span>
               <span className="text-slate-300">SVG Live Preview</span>
             </div>
 
-            <div className="overflow-x-auto p-3">
+            <div className="max-w-full overflow-x-auto p-3">
               <svg
                 viewBox={`0 0 ${svgLayout.totalWidth} ${svgLayout.totalHeight}`}
                 className="h-auto w-full min-w-[460px]"
@@ -997,7 +1032,7 @@ export function SystemSpecErdBuilder() {
           </div>
 
           {/* Code & Spec Output Panel */}
-          <div className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-editorial">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface shadow-editorial">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-elevated/70 px-4 py-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {(
@@ -1011,7 +1046,7 @@ export function SystemSpecErdBuilder() {
                     key={tab.id}
                     type="button"
                     onClick={() => setExportTab(tab.id)}
-                    className={`rounded px-2.5 py-1 font-mono text-xs font-semibold transition ${
+                    className={`min-h-[36px] rounded px-2.5 py-1.5 font-mono text-xs font-semibold transition ${
                       exportTab === tab.id
                         ? "bg-cobalt text-white"
                         : "text-muted hover:bg-surface hover:text-ink"
@@ -1026,7 +1061,7 @@ export function SystemSpecErdBuilder() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink hover:border-cobalt"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-hairline bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-cobalt"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-teal" /> : <Copy className="h-3.5 w-3.5 text-cobalt" />}
                   <span>{copied ? (lang === "id" ? "Tersalin" : "Copied") : "Copy"}</span>
@@ -1034,7 +1069,7 @@ export function SystemSpecErdBuilder() {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center gap-1.5 rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink hover:border-cobalt"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-hairline bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-cobalt"
                 >
                   <Download className="h-3.5 w-3.5 text-cobalt" />
                   <span>.{exportTab === "sql" ? "sql" : "md"}</span>
@@ -1042,7 +1077,7 @@ export function SystemSpecErdBuilder() {
               </div>
             </div>
 
-            <pre className="max-h-72 overflow-auto bg-paper p-4 font-mono text-xs leading-relaxed text-ink">
+            <pre className="max-h-72 max-w-full overflow-x-auto overflow-y-auto bg-paper p-4 font-mono text-xs leading-relaxed text-ink">
               <code>{activeOutput}</code>
             </pre>
 
@@ -1055,7 +1090,7 @@ export function SystemSpecErdBuilder() {
               <button
                 type="button"
                 onClick={handleDiscussBlueprint}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-cobalt px-4 py-2 font-display text-xs font-bold text-white transition hover:bg-cobalt-hover"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-cobalt px-4 py-2 font-display text-xs font-bold text-white transition hover:bg-cobalt-hover"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>{lang === "id" ? "Diskusikan Blueprint Ini" : "Discuss This Blueprint"}</span>

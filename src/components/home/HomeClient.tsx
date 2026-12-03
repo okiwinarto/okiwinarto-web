@@ -122,7 +122,7 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5 text-cobalt" />
-                  {SITE_DATA.owner.city}
+                  {t(UI_COPY.footer.cityLine)}
                 </span>
                 <span className="inline-flex items-center gap-1 tabular-nums">
                   <Clock className="h-3.5 w-3.5 text-cobalt" />
@@ -143,20 +143,20 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/apps"
-                  className="inline-flex items-center gap-2 rounded-lg bg-cobalt px-5 py-3 font-display text-sm font-bold text-white shadow-xs transition hover:bg-cobalt-hover"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-cobalt px-5 py-2.5 font-display text-sm font-bold text-white shadow-xs transition hover:bg-cobalt-hover"
                 >
                   <span>{t(UI_COPY.hero.ctaPrimary)}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-surface px-5 py-3 font-display text-sm font-semibold text-ink transition hover:border-cobalt/50 hover:text-cobalt"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-hairline bg-surface px-5 py-2.5 font-display text-sm font-semibold text-ink transition hover:border-cobalt/50 hover:text-cobalt"
                 >
                   <span>{t(UI_COPY.hero.ctaSecondary)}</span>
                 </Link>
                 <Link
                   href="/lab?tool=erd-builder"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-elevated/70 px-3.5 py-2.5 font-mono text-xs font-medium text-ink transition hover:border-cobalt/50"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-hairline bg-elevated/70 px-3.5 py-2 font-mono text-xs font-medium text-ink transition hover:border-cobalt/50"
                 >
                   <GitBranch className="h-3.5 w-3.5 text-cobalt" />
                   <span>{t(UI_COPY.hero.ctaLabShortcut)}</span>
@@ -164,33 +164,35 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
               </div>
 
               {/* Compact Credentials Strip */}
-              <div className="mt-8 grid grid-cols-2 gap-3 border-t border-hairline pt-6 sm:grid-cols-3">
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                    {lang === "id" ? "Latar Belakang" : "Credentials"}
+              <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-hairline pt-6">
+                <div className="flex flex-wrap gap-x-8 gap-y-3">
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                      {lang === "id" ? "Latar Belakang" : "Credentials"}
+                    </div>
+                    <div className="mt-1 font-display text-sm font-bold text-ink">
+                      {lang === "id" ? "S1 Teknik Komputer UNDIP" : "B.Eng. Computer Eng · UNDIP"}
+                    </div>
                   </div>
-                  <div className="mt-1 font-display text-sm font-bold text-ink">
-                    S1 Teknik Komputer UNDIP
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                      {lang === "id" ? "Peran Utama" : "Primary Role"}
+                    </div>
+                    <div className="mt-1 font-display text-sm font-bold text-ink">
+                      {lang === "id" ? "Pranata Komputer Jabar" : "Systems Analyst · West Java"}
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                    {lang === "id" ? "Peran Utama" : "Primary Role"}
-                  </div>
-                  <div className="mt-1 font-display text-sm font-bold text-ink">
-                    Pranata Komputer Jabar
-                  </div>
-                </div>
-                <div className="col-span-2 flex items-center gap-2 sm:col-span-1 sm:justify-end">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href="/cv"
-                    className="rounded-md border border-hairline bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-ink transition hover:border-cobalt"
+                    className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-md border border-hairline bg-surface px-3.5 py-2 font-mono text-xs font-semibold text-ink transition hover:border-cobalt"
                   >
                     {t(UI_COPY.hero.viewCv)}
                   </Link>
                   <Link
                     href="/about"
-                    className="rounded-md border border-hairline bg-surface px-3 py-1.5 font-mono text-xs font-medium text-muted transition hover:text-ink"
+                    className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-md border border-hairline bg-surface px-3.5 py-2 font-mono text-xs font-medium text-muted transition hover:text-ink"
                   >
                     {t(UI_COPY.hero.viewAbout)}
                   </Link>
@@ -360,7 +362,7 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
                 <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
                   <Link
                     href={`/apps/${leadApp.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-cobalt px-4 py-2.5 font-mono text-xs font-semibold text-white transition hover:bg-cobalt-hover"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-cobalt px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-cobalt-hover"
                   >
                     <span>{lang === "id" ? "Bedah Arsitektur" : "Read Architecture"}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -370,7 +372,7 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
                       href={leadApp.subdomainUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-hairline bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink transition hover:border-cobalt"
+                      className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-hairline bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition hover:border-cobalt"
                     >
                       <span>Live</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -394,12 +396,12 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
                       {app.shortCode}
                     </span>
                     {app.accessType === "case-study-sandbox" ? (
-                      <span className="inline-flex items-center gap-1 rounded border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-teal">
+                      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-teal">
                         <ShieldCheck className="h-3 w-3" />
                         Case Study
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded border border-hairline bg-elevated px-2 py-0.5 font-mono text-[10px] font-medium text-ink">
+                      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-hairline bg-elevated px-2 py-0.5 font-mono text-[10px] font-medium text-ink">
                         Blueprint
                       </span>
                     )}
@@ -514,20 +516,20 @@ export function HomeClient({ notes }: { notes: NoteMeta[] }) {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/lab?tool=erd-builder"
-                className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-elevated px-4 py-2.5 font-mono text-xs font-semibold text-ink transition hover:border-cobalt/50"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-hairline bg-elevated px-4 py-2 font-mono text-xs font-semibold text-ink transition hover:border-cobalt/50"
               >
                 <GitBranch className="h-3.5 w-3.5 text-cobalt" />
                 <span>{t(UI_COPY.sections.ctaBandBtnErd)}</span>
               </Link>
               <Link
                 href="/lab?tool=estimator"
-                className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-paper px-4 py-2.5 font-mono text-xs font-semibold text-ink transition hover:border-cobalt/50"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-hairline bg-paper px-4 py-2 font-mono text-xs font-semibold text-ink transition hover:border-cobalt/50"
               >
                 <span>{t(UI_COPY.sections.ctaBandBtnEstimator)}</span>
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-cobalt px-5 py-2.5 font-display text-sm font-bold text-white transition hover:bg-cobalt-hover"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-cobalt px-5 py-2 font-display text-sm font-bold text-white transition hover:bg-cobalt-hover"
               >
                 <span>{t(UI_COPY.sections.ctaBandBtnContact)}</span>
                 <ArrowRight className="h-4 w-4" />
