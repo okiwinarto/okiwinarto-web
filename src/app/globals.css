@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-blueprint: var(--bg-blueprint);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+
+  /* Primary Blueprint Palette */
+  --color-cobalt: var(--accent-primary);
+  --color-cobalt-hover: var(--accent-primary-hover);
+  --color-cobalt-soft: var(--accent-primary-soft);
+  --color-signal: var(--accent-signal);
+  --color-signal-soft: var(--accent-signal-soft);
+  --color-teal: var(--accent-status);
+  --color-teal-soft: var(--accent-status-soft);
+
+  /* Backward-compatible semantic aliases */
+  --color-vermilion: var(--accent-primary);
+  --color-vermilion-hover: var(--accent-primary-hover);
+  --color-vermilion-soft: var(--accent-primary-soft);
+  --color-sage: var(--accent-status);
+  --color-sage-soft: var(--accent-status-soft);
+
+  --shadow-editorial: 0 1px 2px rgba(13, 21, 38, 0.05), 0 12px 28px -16px rgba(13, 21, 38, 0.12);
+  --shadow-blueprint: 0 2px 6px rgba(13, 21, 38, 0.06), 0 16px 36px -18px rgba(29, 78, 216, 0.16);
+}
+
+:root {
+  --bg-paper: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E9EEF6;
+  --bg-blueprint: #0F1E3D;
+  --text-ink: #0D1526;
+  --text-muted: #475569;
+  --border-hairline: #D4DCE8;
+  --grid-line: rgba(29, 78, 216, 0.055);
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-primary-soft: rgba(29, 78, 216, 0.1);
+  --accent-signal: #B45309;
+  --accent-signal-soft: rgba(180, 83, 9, 0.1);
+  --accent-status: #0F766E;
+  --accent-status-soft: rgba(15, 118, 110, 0.1);
+}
+
+.dark {
+  --bg-paper: #0A1120;
+  --bg-surface: #101A2E;
+  --bg-elevated: #16233D;
+  --bg-blueprint: #060B15;
+  --text-ink: #EEF2F9;
+  --text-muted: #94A3B8;
+  --border-hairline: #233452;
+  --grid-line: rgba(79, 134, 255, 0.075);
+  --accent-primary: #4F86FF;
+  --accent-primary-hover: #709DFF;
+  --accent-primary-soft: rgba(79, 134, 255, 0.16);
+  --accent-signal: #F59E0B;
+  --accent-signal-soft: rgba(245, 158, 11, 0.14);
+  --accent-status: #2DD4BF;
+  --accent-status-soft: rgba(45, 212, 191, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--border-hairline) var(--bg-paper);
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+    caret-color: var(--accent-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-hairline);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+/* Architectural 48px drafting sheet grid */
+.bg-blueprint-grid,
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint Markdown Prose */
+.prose-editorial {
+  color: var(--text-ink);
+  line-height: 1.78;
+  font-size: 1.03rem;
+}
+
+.prose-editorial h2 {
+  font-family: var(--font-schibsted), sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  color: var(--text-ink);
+}
+
+.prose-editorial h3 {
+  font-family: var(--font-schibsted), sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-editorial p {
+  margin-bottom: 1.15rem;
+  color: var(--text-ink);
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-editorial blockquote {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  padding: 0.95rem 1.2rem;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  color: var(--text-muted);
+}
+
+.prose-editorial code {
+  font-family: var(--font-fira-code), monospace;
+  font-size: 0.875em;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+}
+
+.prose-editorial pre {
+  background-color: #0D1526;
+  color: #EEF2F9;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.65rem;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  border: 1px solid #233452;
+}
+
+.prose-editorial pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-editorial a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-editorial strong {
+  font-weight: 700;
+}
+
+/* Clean Print-to-PDF rules for /cv and /lab Invoice/Spec Generator */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4;
+  }
+
+  html,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0D1526 !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #0D1526 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-keep {
+    break-inside: avoid;
+  }
+}
